@@ -9,7 +9,9 @@ contract xUSD is ERC20, Ownable {
 
 	event VaultUpdated(address indexed newVault);
 
-	constructor(address initialOwner) ERC20("xUSD", "xUSD") Ownable(initialOwner) {}
+	constructor(address initialOwner) ERC20("xUSD", "xUSD") {
+		_transferOwnership(initialOwner);
+	}
 
 	modifier onlyVault() {
 		require(msg.sender == vault, "Not vault");

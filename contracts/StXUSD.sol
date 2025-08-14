@@ -8,7 +8,9 @@ contract StXUSD is ERC20, Ownable {
 	address public staking;
 	event StakingUpdated(address indexed newStaking);
 
-	constructor(address initialOwner) ERC20("Staked xUSD", "stXUSD") Ownable(initialOwner) {}
+	constructor(address initialOwner) ERC20("Staked xUSD", "stXUSD") {
+		_transferOwnership(initialOwner);
+	}
 
 	function setStaking(address newStaking) external onlyOwner {
 		require(newStaking != address(0), "zero addr");

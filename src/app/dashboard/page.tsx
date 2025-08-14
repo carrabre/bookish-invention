@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { client } from "../client";
 import { base } from "thirdweb/chains";
 import { useEffect, useState } from "react";
+import DepositStakePanel from "@/components/DepositStakePanel";
 
 const LoadingAnimation = dynamic(() => import("@/components/LoadingAnimation"), { ssr: false });
 
@@ -74,16 +75,12 @@ export default function Dashboard() {
         />
       </nav>
       
-      <div className="flex items-center justify-center h-[80vh]">
-        <div className="text-center space-y-6">
-          <div className="bg-zinc-900/50 p-8 rounded-lg border border-zinc-800">
-            <h1 className="text-3xl font-bold mb-4">You&apos;re signed in! 🎉</h1>
-            <p className="text-zinc-400">Click your profile in the top right to sign out</p>
-            <p className="mt-4 text-sm text-zinc-500">
-              Connected to Base Network
-            </p>
-          </div>
+      <div className="flex flex-col items-center justify-start gap-8 py-8">
+        <div className="text-center space-y-2">
+          <h1 className="text-3xl font-bold">You&apos;re signed in! 🎉</h1>
+          <p className="text-zinc-400">Connected to Base Network</p>
         </div>
+        <DepositStakePanel />
       </div>
     </main>
   );
