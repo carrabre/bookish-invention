@@ -16,6 +16,10 @@ const wallets = [
   }),
 ];
 
+// New name & tagline
+const BRAND_NAME = "DeltaForge";
+const TAGLINE = "Delta-neutral stable yield, on Base.";
+
 export default function Home() {
   const { isConnecting } = useConnect();
   const account = useActiveAccount();
@@ -37,7 +41,11 @@ export default function Home() {
       </Link>
 
       {/* Navigation bar with sign in button */}
-      <nav className="p-4 flex justify-end">
+      <nav className="p-4 flex justify-between items-center">
+        <div className="flex items-center gap-2">
+          <div className="h-8 w-8 rounded bg-blue-600/20 border border-blue-500/30" />
+          <span className="text-sm font-semibold tracking-wide text-zinc-300">{BRAND_NAME}</span>
+        </div>
         <ConnectButton
           client={client}
           wallets={wallets}
@@ -51,75 +59,43 @@ export default function Home() {
           }}
           onDisconnect={() => { try { window.localStorage.removeItem("tw_last_wallet"); } catch {} }}
           appMetadata={{
-            name: "Example App",
+            name: BRAND_NAME,
             url: "https://example.com",
           }}
         />
       </nav>
 
-      {/* Main content */}
+      {/* Hero */}
       <div className="flex items-center justify-center">
-        <div className="py-20">
-          <Header />
-          <ThirdwebResources />
+        <div className="py-20 text-center max-w-2xl">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-zinc-100">
+            {BRAND_NAME}
+          </h1>
+          <p className="mt-4 text-zinc-400 text-lg">{TAGLINE}</p>
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <Link href="/dashboard" className="px-5 py-2 rounded bg-blue-600 hover:bg-blue-500 text-white text-sm border border-blue-500/40">
+              Open App
+            </Link>
+            <a href="https://base.org" target="_blank" className="px-5 py-2 rounded border border-zinc-800 text-sm hover:bg-zinc-900">
+              Learn more
+            </a>
+          </div>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+            <FeatureCard title="USD-pegged" description="Mint and redeem xUSD 1:1 with USDC." />
+            <FeatureCard title="Delta neutral" description="LP fees from Uniswap v3 with off-chain hedging." />
+            <FeatureCard title="Stake for yield" description="Stake xUSD to earn protocol yield and fees." />
+          </div>
         </div>
       </div>
     </main>
   );
 }
 
-function Header() {
+function FeatureCard(props: { title: string; description: string }) {
   return (
-    <header className="flex flex-col items-center mb-20 md:mb-20">
-      <h1 className="text-2xl md:text-6xl font-semibold md:font-bold tracking-tighter mb-6 text-zinc-100">
-        example auth
-        <span className="text-zinc-300 inline-block mx-1"> + </span>
-        <span className="inline-block -skew-x-6 text-blue-500"> Next.js </span>
-      </h1>
-
-    </header>
-  );
-}
-
-function ThirdwebResources() {
-  return (
-    <div className="grid gap-4 lg:grid-cols-3 justify-center">
-      <ArticleCard
-        title="Link 1"
-        href="https://openai.com"
-        description="example description"
-      />
-
-      <ArticleCard
-        title="Link 2"
-        href="https://openai.com"
-        description="example description"
-      />
-
-      <ArticleCard
-        title="Link 3"
-        href="https://google.com"
-        description="example description"
-      />
+    <div className="border border-zinc-800 rounded-lg p-4 bg-zinc-900/30">
+      <div className="text-sm font-semibold">{props.title}</div>
+      <div className="text-sm text-zinc-400 mt-1">{props.description}</div>
     </div>
-  );
-}
-
-function ArticleCard(props: {
-  title: string;
-  href: string;
-  description: string;
-}) {
-  return (
-    <a
-      href={props.href + "?utm_source=next-template"}
-      target="_blank"
-      className="flex flex-col border border-zinc-800 p-4 rounded-lg hover:bg-zinc-900 transition-colors hover:border-zinc-700"
-    >
-      <article>
-        <h2 className="text-lg font-semibold mb-2">{props.title}</h2>
-        <p className="text-sm text-zinc-400">{props.description}</p>
-      </article>
-    </a>
   );
 }
