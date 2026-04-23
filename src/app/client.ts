@@ -1,13 +1,12 @@
-import { createThirdwebClient } from "thirdweb";
+import { createThirdwebClient, type ThirdwebClient } from "thirdweb";
 
-// Replace this with your client ID string
-// refer to https://portal.thirdweb.com/typescript/v5/client on how to get a client ID
-const clientId = process.env.NEXT_PUBLIC_TEMPLATE_CLIENT_ID;
+export const thirdwebClientEnvVarName = "NEXT_PUBLIC_TEMPLATE_CLIENT_ID";
+export const thirdwebClientId =
+  process.env.NEXT_PUBLIC_TEMPLATE_CLIENT_ID?.trim() || null;
+export const hasThirdwebClientId = thirdwebClientId !== null;
+export const missingThirdwebClientIdMessage =
+  `Add ${thirdwebClientEnvVarName} to .env.local to enable thirdweb auth.`;
 
-if (!clientId) {
-  throw new Error("No client ID provided");
-}
-
-export const client = createThirdwebClient({
-  clientId: clientId,
-});
+export const client: ThirdwebClient | null = thirdwebClientId
+  ? createThirdwebClient({ clientId: thirdwebClientId })
+  : null;

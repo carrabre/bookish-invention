@@ -10,8 +10,10 @@ export default function AutoConnect() {
   const account = useActiveAccount();
   const { connect, isConnecting } = useConnect();
   const attemptedRef = useRef(false);
+  const thirdwebClient = client;
 
   useLayoutEffect(() => {
+    if (!thirdwebClient) return;
     if (typeof window === "undefined") return;
     if (attemptedRef.current) return;
     if (account) return;
@@ -21,13 +23,13 @@ export default function AutoConnect() {
     if (last === "inapp") {
       (async () => {
         try {
-          const storedPasskey = await hasStoredPasskey(client);
+          const storedPasskey = await hasStoredPasskey(thirdwebClient);
           if (!storedPasskey) return;
           attemptedRef.current = true;
           await connect(async () => {
             const wallet = inAppWallet();
             await wallet.connect({
-              client,
+              client: thirdwebClient,
               strategy: "passkey",
               type: "sign-in",
             });
@@ -38,7 +40,7 @@ export default function AutoConnect() {
         }
       })();
     }
-  }, [account, isConnecting, connect]);
+  }, [account, connect, isConnecting, thirdwebClient]);
 
   return null;
-} 
+}

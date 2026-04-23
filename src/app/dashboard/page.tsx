@@ -3,10 +3,12 @@
 import dynamic from "next/dynamic";
 import { useActiveAccount, ConnectButton } from "thirdweb/react";
 import { useRouter } from "next/navigation";
-import { client } from "../client";
+import Link from "next/link";
+import { client, hasThirdwebClientId } from "../client";
 import { base } from "thirdweb/chains";
 import { useEffect, useState } from "react";
 import DepositStakePanel from "@/components/DepositStakePanel";
+import MissingClientIdNotice from "@/components/MissingClientIdNotice";
 
 const LoadingAnimation = dynamic(() => import("@/components/LoadingAnimation"), { ssr: false });
 
@@ -30,6 +32,25 @@ export default function Dashboard() {
   }, [account]);
 
   if (!mounted) return null;
+
+  if (!hasThirdwebClientId || !client) {
+    return (
+      <main className="min-h-[100vh] container max-w-screen-lg mx-auto px-4 py-12">
+        <div className="mx-auto max-w-2xl">
+          <div className="flex items-center justify-between gap-4">
+            <h1 className="text-2xl font-semibold">Dashboard</h1>
+            <Link
+              href="/"
+              className="rounded border border-zinc-800 px-3 py-2 text-sm hover:bg-zinc-900"
+            >
+              Back home
+            </Link>
+          </div>
+          <MissingClientIdNotice className="mt-8" />
+        </div>
+      </main>
+    );
+  }
 
   // If still unknown after timeout, send to home to retry connect
   if (account === undefined && timedOut) {
@@ -67,14 +88,23 @@ export default function Dashboard() {
         <div className="flex items-center gap-4">
           <h1 className="text-xl font-semibold">Dashboard</h1>
         </div>
-        <ConnectButton 
+        <ConnectButton
           client={client}
           chain={base}
-          onConnect={() => { try { window.localStorage.setItem("tw_last_wallet", "inapp"); } catch {} }}
-          onDisconnect={() => { try { window.localStorage.removeItem("tw_last_wallet"); } catch {} ; router.replace("/"); }}
+          onConnect={() => {
+            try {
+              window.localStorage.setItem("tw_last_wallet", "inapp");
+            } catch {}
+          }}
+          onDisconnect={() => {
+            try {
+              window.localStorage.removeItem("tw_last_wallet");
+            } catch {}
+            router.replace("/");
+          }}
         />
       </nav>
-      
+
       <div className="flex flex-col items-center justify-start gap-8 py-8">
         <div className="text-center space-y-2">
           <h1 className="text-3xl font-bold">You&apos;re signed in! 🎉</h1>
@@ -84,4 +114,4 @@ export default function Dashboard() {
       </div>
     </main>
   );
-} 
+}

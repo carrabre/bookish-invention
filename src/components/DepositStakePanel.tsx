@@ -1,10 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useActiveAccount, useWalletBalance, useSendTransaction } from "thirdweb/react";
-import { prepareContractCall, getContract, sendTransaction } from "thirdweb";
+import { useActiveAccount, useWalletBalance } from "thirdweb/react";
+import {
+  prepareContractCall,
+  getContract,
+  sendTransaction,
+  type ThirdwebClient,
+} from "thirdweb";
 import { client } from "@/app/client";
 import { base } from "thirdweb/chains";
+import MissingClientIdNotice from "@/components/MissingClientIdNotice";
 
 // TODO: Replace with your deployed addresses
 const CORE_VAULT_ADDRESS = process.env.NEXT_PUBLIC_CORE_VAULT_ADDRESS || "0x0000000000000000000000000000000000000000";
@@ -16,6 +22,14 @@ import CoreVaultAbi from "@/lib/abi/CoreVault.json";
 import StakingAbi from "@/lib/abi/Staking.json";
 
 export default function DepositStakePanel() {
+	if (!client) {
+		return <MissingClientIdNotice />;
+	}
+
+	return <DepositStakePanelContent client={client} />;
+}
+
+function DepositStakePanelContent({ client }: { client: ThirdwebClient }) {
 	const account = useActiveAccount();
 	const [usdcAmount, setUsdcAmount] = useState("");
 	const [stakeAmount, setStakeAmount] = useState("");

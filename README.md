@@ -17,7 +17,14 @@ Install the template using [thirdweb create](https://portal.thirdweb.com/cli/cre
 
 To run this project, you will need to add the following environment variables to your .env file:
 
-`CLIENT_ID`
+`NEXT_PUBLIC_TEMPLATE_CLIENT_ID`
+
+Optional contract env vars for the dashboard actions:
+
+- `NEXT_PUBLIC_CORE_VAULT_ADDRESS`
+- `NEXT_PUBLIC_STAKING_ADDRESS`
+- `NEXT_PUBLIC_USDC_ADDRESS`
+- `NEXT_PUBLIC_XUSD_ADDRESS`
 
 To learn how to create a client ID, refer to the [client documentation](https://portal.thirdweb.com/typescript/v5/client). 
 

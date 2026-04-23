@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThirdwebProvider } from "thirdweb/react";
 import AutoConnect from "@/components/AutoConnect";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "example auth",
@@ -32,7 +29,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://mainnet.base.org" crossOrigin="anonymous" />
         <link rel="prefetch" href="/dashboard" />
       </head>
-      <body className={inter.className}>
+      <body>
         <ThirdwebProvider>
           <AutoConnect />
           {children}

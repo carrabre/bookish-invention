@@ -1,12 +1,13 @@
 "use client";
 
 import { ConnectButton, useActiveAccount, useConnect } from "thirdweb/react";
-import { client } from "./client";
+import { client, hasThirdwebClientId } from "./client";
 import { inAppWallet } from "thirdweb/wallets";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { base } from "thirdweb/chains";
+import MissingClientIdNotice from "@/components/MissingClientIdNotice";
 
 const wallets = [
   inAppWallet({
@@ -46,23 +47,35 @@ export default function Home() {
           <div className="h-8 w-8 rounded bg-blue-600/20 border border-blue-500/30" />
           <span className="text-sm font-semibold tracking-wide text-zinc-300">{BRAND_NAME}</span>
         </div>
-        <ConnectButton
-          client={client}
-          wallets={wallets}
-          chain={base}
-          onConnect={() => {
-            try { window.localStorage.setItem("tw_last_wallet", "inapp"); } catch {}
-            if (!hasNavigatedRef.current) {
-              hasNavigatedRef.current = true;
-              router.replace("/dashboard");
-            }
-          }}
-          onDisconnect={() => { try { window.localStorage.removeItem("tw_last_wallet"); } catch {} }}
-          appMetadata={{
-            name: BRAND_NAME,
-            url: "https://example.com",
-          }}
-        />
+        {hasThirdwebClientId && client ? (
+          <ConnectButton
+            client={client}
+            wallets={wallets}
+            chain={base}
+            onConnect={() => {
+              try {
+                window.localStorage.setItem("tw_last_wallet", "inapp");
+              } catch {}
+              if (!hasNavigatedRef.current) {
+                hasNavigatedRef.current = true;
+                router.replace("/dashboard");
+              }
+            }}
+            onDisconnect={() => {
+              try {
+                window.localStorage.removeItem("tw_last_wallet");
+              } catch {}
+            }}
+            appMetadata={{
+              name: BRAND_NAME,
+              url: "https://example.com",
+            }}
+          />
+        ) : (
+          <span className="rounded border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-100">
+            Wallet auth disabled
+          </span>
+        )}
       </nav>
 
       {/* Hero */}
@@ -85,6 +98,9 @@ export default function Home() {
             <FeatureCard title="Delta neutral" description="LP fees from Uniswap v3 with off-chain hedging." />
             <FeatureCard title="Stake for yield" description="Stake xUSD to earn protocol yield and fees." />
           </div>
+          {!hasThirdwebClientId ? (
+            <MissingClientIdNotice className="mt-8" />
+          ) : null}
         </div>
       </div>
     </main>
